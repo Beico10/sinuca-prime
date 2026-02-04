@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Prime - Torneios de Sinuca</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .felt-bg {
+            background: linear-gradient(135deg, #0d3322 0%, #1a4731 50%, #0d3322 100%);
+        }
+        .sinuca-green { background-color: #1a4731; }
+        .sinuca-gold { color: #d4af37; }
+        .bg-sinuca-gold { background-color: #d4af37; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="sinuca-green text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="#" class="flex items-center space-x-2" onclick="showPage('home')">
+                    <svg class="h-8 w-8 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"/>
+                    </svg>
+                    <span class="font-bold text-xl">Prime Sinuca</span>
+                </a>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" onclick="showPage('tournaments')" class="hover:text-gray-300">Torneios</a>
+                    <a href="#" onclick="showPage('ranking')" class="hover:text-gray-300">Ranking</a>
+                    <a href="#" onclick="showPage('master')" class="hover:text-gray-300">Painel Master</a>
+                    <a href="#" onclick="showPage('organizer')" class="hover:text-gray-300">Organizador</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="page-home" class="page">
+        <section class="felt-bg py-20 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                    Plataforma Prime de
+                    <span class="text-yellow-400 block">Torneios de Sinuca</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-8">
+                    A infraestrutura digital definitiva para profissionalizar torneios de sinuca no Brasil.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('tournaments')" class="bg-yellow-500 text-green-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400">
+                        Ver Torneios
+                    </button>
+                    <button onclick="showPage('register')" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10">
+                        Criar Conta
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-4 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">
+                    Por que usar a <span class="text-green-800">Prime Sinuca</span>?
+                </h2>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="p-6 border rounded-lg text-center">
+                        <div class="text-4xl mb-4">🏆</div>
+                        <h3 class="font-semibold mb-2">Gestão Completa</h3>
+                        <p class="text-gray-600 text-sm">Inscrições, chaveamento, partidas e resultados.</p>
+                    </div>
+                    <div class="p-6 border rounded-lg text-center">
+                        <div class="text-4xl mb-4">👥</div>
+                        <h3 class="font-semibold mb-2">Inscrições Online</h3>
+                        <p class="text-gray-600 text-sm">Jogadores se inscrevem diretamente na plataforma.</p>
+                    </div>
+                    <div class="p-6 border rounded-lg text-center">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h3 class="font-semibold mb-2">Chaveamento Automático</h3>
+                        <p class="text-gray-600 text-sm">Sistema inteligente gera confrontos automaticamente.</p>
+                    </div>
+                    <div class="p-6 border rounded-lg text-center">
+                        <div class="text-4xl mb-4">🛡️</div>
+                        <h3 class="font-semibold mb-2">Palpites e Engajamento</h3>
+                        <p class="text-gray-600 text-sm">Torcedores fazem palpites e acompanham o torneio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-4 bg-gray-100">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Como Funciona</h2>
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center font-bold">1</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Organizador recebe um link</h3>
+                            <p class="text-gray-600">O Master da plataforma gera um crédito e um link único para o organizador criar seu torneio.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center font-bold">2</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Configura o torneio</h3>
+                            <p class="text-gray-600">O organizador define nome, local, data, valor da inscrição e premiação.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center font-bold">3</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Jogadores se inscrevem</h3>
+                            <p class="text-gray-600">Os jogadores criam conta, se inscrevem no torneio e pagam via Pix (fora da plataforma).</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center font-bold">4</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Chaveamento e disputa</h3>
+                            <p class="text-gray-600">O sistema gera o chaveamento automaticamente. O organizador atualiza os placares.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tournaments Page -->
+    <div id="page-tournaments" class="page hidden">
+        <div class="max-w-6xl mx-auto py-8 px-4">
+            <h1 class="text-3xl font-bold mb-2">Torneios</h1>
+            <p class="text-gray-600 mb-6">Encontre e participe dos melhores torneios de sinuca</p>
+            
+            <div class="mb-6">
+                <input type="text" id="tournament-search" placeholder="Buscar torneios..." 
+                    class="w-full max-w-md px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
+                    oninput="filterTournaments(this.value)">
+            </div>
+
+            <div id="tournaments-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tournaments will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Tournament Detail Page -->
+    <div id="page-tournament-detail" class="page hidden">
+        <div class="max-w-6xl mx-auto py-8 px-4">
+            <button onclick="showPage('tournaments')" class="mb-4 text-green-700 hover:underline">← Voltar para torneios</button>
+            <div id="tournament-detail-content">
+                <!-- Tournament detail will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Ranking Page -->
+    <div id="page-ranking" class="page hidden">
+        <div class="max-w-4xl mx-auto py-8 px-4">
+            <h1 class="text-3xl font-bold text-center mb-2">Ranking de Palpiteiros</h1>
+            <p class="text-gray-600 text-center mb-8">Os melhores palpiteiros da plataforma</p>
+            
+            <div id="ranking-podium" class="flex justify-center items-end gap-4 mb-12">
+                <!-- Podium will be loaded here -->
+            </div>
+
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6 border-b">
+                    <h2 class="text-xl font-semibold">Ranking Completo</h2>
+                </div>
+                <div id="ranking-list" class="divide-y">
+                    <!-- Ranking will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Master Dashboard -->
+    <div id="page-master" class="page hidden">
+        <div class="max-w-6xl mx-auto py-8 px-4">
+            <h1 class="text-3xl font-bold mb-2">Painel Master</h1>
+            <p class="text-gray-600 mb-8">Gerencie créditos, links e acompanhe a plataforma</p>
+            
+            <div class="grid md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <p class="text-sm text-gray-500">Créditos Disponíveis</p>
+                    <p class="text-3xl font-bold text-green-600" id="master-credits-available">2</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <p class="text-sm text-gray-500">Créditos Usados</p>
+                    <p class="text-3xl font-bold text-gray-600" id="master-credits-used">2</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <p class="text-sm text-gray-500">Links Ativos</p>
+                    <p class="text-3xl font-bold text-blue-600">0</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <p class="text-sm text-gray-500">Total de Links</p>
+                    <p class="text-3xl font-bold text-green-800">2</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6 border-b flex justify-between items-center">
+                    <h2 class="text-xl font-semibold">Créditos</h2>
+                    <button onclick="createCredit()" class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">
+                        + Novo Crédito
+                    </button>
+                </div>
+                <div id="credits-list" class="divide-y">
+                    <!-- Credits will be loaded here -->
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow mt-6">
+                <div class="p-6 border-b">
+                    <h2 class="text-xl font-semibold">Links de Torneio</h2>
+                </div>
+                <div id="links-list" class="divide-y">
+                    <!-- Links will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Organizer Dashboard -->
+    <div id="page-organizer" class="page hidden">
+        <div class="max-w-6xl mx-auto py-8 px-4">
+            <h1 class="text-3xl font-bold mb-2">Painel do Organizador</h1>
+            <p class="text-gray-600 mb-8">Gerencie seus torneios e acompanhe inscrições</p>
+            
+            <div class="grid md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <p class="text-sm text-gray-500">Total de Torneios</p>
+                    <p class="text-3xl font-bold text-green-600">3</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <p class="text-sm text-gray-500">Ativos</p>
+                    <p class="text-3xl font-bold text-blue-600">2</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <p class="text-sm text-gray-500">Em Andamento</p>
+                    <p class="text-3xl font-bold text-green-500">1</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <p class="text-sm text-gray-500">Finalizados</p>
+                    <p class="text-3xl font-bold text-gray-400">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6 border-b">
+                    <h2 class="text-xl font-semibold">Meus Torneios</h2>
+                </div>
+                <div id="organizer-tournaments" class="divide-y">
+                    <!-- Tournaments will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="page-register" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+            <div class="bg-white p-8 rounded-lg shadow max-w-md w-full">
+                <h2 class="text-2xl font-bold text-center mb-6">Criar Conta</h2>
+                <form onsubmit="event.preventDefault(); alert('Cadastro simulado! Redirecionando...'); showPage('home');">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Nome completo</label>
+                        <input type="text" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Senha</label>
+                        <input type="password" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" required>
+                    </div>
+                    <button type="submit" class="w-full bg-green-700 text-white py-2 rounded-lg hover:bg-green-800">
+                        Criar Conta
+                    </button>
+                </form>
+                <p class="text-center mt-4 text-sm text-gray-600">
+                    Já tem uma conta? <a href="#" onclick="showPage('login')" class="text-green-700 hover:underline">Faça login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="page-login" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+            <div class="bg-white p-8 rounded-lg shadow max-w-md w-full">
+                <h2 class="text-2xl font-bold text-center mb-6">Entrar</h2>
+                <form onsubmit="event.preventDefault(); alert('Login simulado! Redirecionando...'); showPage('home');">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Senha</label>
+                        <input type="password" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" required>
+                    </div>
+                    <button type="submit" class="w-full bg-green-700 text-white py-2 rounded-lg hover:bg-green-800">
+                        Entrar
+                    </button>
+                </form>
+                <p class="text-center mt-4 text-sm text-gray-600">
+                    Não tem uma conta? <a href="#" onclick="showPage('register')" class="text-green-700 hover:underline">Cadastre-se</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock Data
+        const mockData = {
+            users: [
+                { id: '1', email: 'master@sinuca.prime', name: 'Master Admin', role: 'master' },
+                { id: '2', email: 'organizador@exemplo.com', name: 'João Organizador', role: 'organizer', city: 'São Paulo', state: 'SP' },
+                { id: '3', email: 'jogador1@exemplo.com', name: 'Carlos Silva', role: 'player', city: 'São Paulo', state: 'SP' },
+                { id: '4', email: 'jogador2@exemplo.com', name: 'Pedro Santos', role: 'player', city: 'Rio de Janeiro', state: 'RJ' },
+                { id: '5', email: 'jogador3@exemplo.com', name: 'Marcos Oliveira', role: 'player', city: 'Belo Horizonte', state: 'MG' },
+                { id: '6', email: 'jogador4@exemplo.com', name: 'André Souza', role: 'player', city: 'Curitiba', state: 'PR' },
+                { id: '7', email: 'jogador5@exemplo.com', name: 'Bruno Lima', role: 'player', city: 'São Paulo', state: 'SP' },
+                { id: '8', email: 'jogador6@exemplo.com', name: 'Diego Costa', role: 'player', city: 'Fortaleza', state: 'CE' },
+                { id: '9', email: 'jogador7@exemplo.com', name: 'Fábio Pereira', role: 'player', city: 'Salvador', state: 'BA' },
+                { id: '10', email: 'jogador8@exemplo.com', name: 'Gustavo Martins', role: 'player', city: 'Recife', state: 'PE' },
+            ],
+            tournaments: [
+                {
+                    id: 't1',
+                    name: 'Campeonato Prime de Sinuca 2024',
+                    description: 'O maior campeonato de sinuca da região! Venha competir com os melhores jogadores.',
+                    location: 'Sinuca Prime Club',
+                    address: 'Rua das Bilhares, 123 - Centro',
+                    startDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+                    endDate: new Date(Date.now() + 9 * 24 * 60 * 60 * 1000).toISOString(),
+                    registrationDeadline: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+                    prizeText: '1º Lugar: R$ 5.000 | 2º Lugar: R$ 2.000 | 3º Lugar: R$ 1.000',
+                    entryFee: 5000,
+                    pixKey: '11999999999',
+                    maxPlayers: 32,
+                    status: 'active',
+                    organizerId: '2',
+                    featureFlags: {
+                        paymentEnabled: false,
+                        challengeEnabled: false,
+                        betsWithMoney: false,
+                        whatsappEnabled: false,
+                        registrationExternalPayment: true,
+                        publicPredictions: true
+                    }
+                },
+                {
+                    id: 't2',
+                    name: 'Torneio Regional de Sinuca',
+                    description: 'Competição regional para jogadores de todos os níveis.',
+                    location: 'Bar do Zé',
+                    address: 'Av. Principal, 500',
+                    startDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+                    prizeText: 'Troféu + R$ 1.000',
+                    entryFee: 2000,
+                    maxPlayers: 16,
+                    status: 'active',
+                    organizerId: '2',
+                    featureFlags: {
+                        paymentEnabled: false,
+                        registrationExternalPayment: true,
+                        publicPredictions: true
+                    }
+                },
+                {
+                    id: 't3',
+                    name: 'Desafio dos Campeões',
+                    description: 'Torneio exclusivo para os melhores jogadores.',
+                    location: 'Academia de Sinuca Pro',
+                    startDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                    endDate: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000).toISOString(),
+                    prizeText: 'R$ 10.000 + Vaga no Nacional',
+                    entryFee: 10000,
+                    maxPlayers: 8,
+                    status: 'in_progress',
+                    organizerId: '2',
+                    featureFlags: {
+                        paymentEnabled: false,
+                        registrationExternalPayment: true,
+                        publicPredictions: true
+                    }
+                }
+            ],
+            players: [
+                { id: 'p1', userId: '3', tournamentId: 't1', status: 'confirmed', paymentStatus: 'confirmed', name: 'Carlos Silva', city: 'São Paulo', state: 'SP' },
+                { id: 'p2', userId: '4', tournamentId: 't1', status: 'confirmed', paymentStatus: 'confirmed', name: 'Pedro Santos', city: 'Rio de Janeiro', state: 'RJ' },
+                { id: 'p3', userId: '5', tournamentId: 't1', status: 'confirmed', paymentStatus: 'confirmed', name: 'Marcos Oliveira', city: 'Belo Horizonte', state: 'MG' },
+                { id: 'p4', userId: '6', tournamentId: 't1', status: 'confirmed', paymentStatus: 'confirmed', name: 'André Souza', city: 'Curitiba', state: 'PR' },
+                { id: 'p5', userId: '7', tournamentId: 't1', status: 'registered', paymentStatus: 'pending', name: 'Bruno Lima', city: 'São Paulo', state: 'SP' },
+                { id: 'p6', userId: '8', tournamentId: 't1', status: 'confirmed', paymentStatus: 'confirmed', name: 'Diego Costa', city: 'Fortaleza', state: 'CE' },
+                { id: 'p7', userId: '9', tournamentId: 't1', status: 'confirmed', paymentStatus: 'confirmed', name: 'Fábio Pereira', city: 'Salvador', state: 'BA' },
+                { id: 'p8', userId: '10', tournamentId: 't1', status: 'confirmed', paymentStatus: 'confirmed', name: 'Gustavo Martins', city: 'Recife', state: 'PE' },
+            ],
+            matches: [
+                { id: 'm1', tournamentId: 't3', round: 1, roundName: 'Quartas de Final', matchNumber: 1, playerAId: 'p1', playerBId: 'p2', scoreA: 10, scoreB: 7, maxScore: 10, winnerId: 'p1', status: 'finished' },
+                { id: 'm2', tournamentId: 't3', round: 1, roundName: 'Quartas de Final', matchNumber: 2, playerAId: 'p3', playerBId: 'p4', scoreA: 8, scoreB: 10, maxScore: 10, winnerId: 'p4', status: 'finished' },
+                { id: 'm3', tournamentId: 't3', round: 1, roundName: 'Quartas de Final', matchNumber: 3, playerAId: 'p5', playerBId: 'p6', scoreA: 10, scoreB: 9, maxScore: 10, winnerId: 'p5', status: 'finished' },
+                { id: 'm4', tournamentId: 't3', round: 1, roundName: 'Quartas de Final', matchNumber: 4, playerAId: 'p7', playerBId: 'p8', scoreA: 6, scoreB: 10, maxScore: 10, winnerId: 'p8', status: 'finished' },
+                { id: 'm5', tournamentId: 't3', round: 2, roundName: 'Semifinal', matchNumber: 1, playerAId: 'p1', playerBId: 'p4', scoreA: 0, scoreB: 0, maxScore: 10, status: 'scheduled' },
+                { id: 'm6', tournamentId: 't3', round: 2, roundName: 'Semifinal', matchNumber: 2, playerAId: 'p5', playerBId: 'p8', scoreA: 0, scoreB: 0, maxScore: 10, status: 'scheduled' },
+            ],
+            credits: [
+                { id: 'c1', status: 'used', createdById: '1', usedById: '2', usedAt: new Date().toISOString(), tournamentId: 't1' },
+                { id: 'c2', status: 'used', createdById: '1', usedById: '2', usedAt: new Date().toISOString(), tournamentId: 't2' },
+                { id: 'c3', status: 'available', createdById: '1', createdAt: new Date().toISOString() },
+                { id: 'c4', status: 'available', createdById: '1', createdAt: new Date().toISOString() },
+            ],
+            links: [
+                { id: 'l1', token: 'abc123xyz789', creditId: 'c1', status: 'used', usedById: '2', url: 'https://demo.primesinuca.com/redeem/abc123xyz789' },
+                { id: 'l2', token: 'def456uvw012', creditId: 'c2', status: 'used', usedById: '2', url: 'https://demo.primesinuca.com/redeem/def456uvw012' },
+            ],
+            bets: [
+                { userId: '3', tournamentId: 't3', totalPoints: 150, correctBets: 8 },
+                { userId: '4', tournamentId: 't3', totalPoints: 120, correctBets: 6 },
+                { userId: '5', tournamentId: 't3', totalPoints: 100, correctBets: 5 },
+                { userId: '6', tournamentId: 't3', totalPoints: 90, correctBets: 4 },
+                { userId: '7', tournamentId: 't3', totalPoints: 80, correctBets: 4 },
+            ]
+        };
+
+        // Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page-' + pageName).classList.remove('hidden');
+            window.scrollTo(0, 0);
+            
+            // Load data for specific pages
+            if (pageName === 'tournaments') renderTournaments();
+            if (pageName === 'ranking') renderRanking();
+            if (pageName === 'master') renderMasterData();
+            if (pageName === 'organizer') renderOrganizerData();
+        }
+
+        function getStatusClass(status) {
+            const classes = {
+                'active': 'bg-blue-100 text-blue-800',
+                'in_progress': 'bg-green-100 text-green-800',
+                'finished': 'bg-gray-100 text-gray-800',
+                'draft': 'bg-yellow-100 text-yellow-800'
+            };
+            return classes[status] || 'bg-gray-100 text-gray-800';
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'active': 'Inscrições Abertas',
+                'in_progress': 'Em Andamento',
+                'finished': 'Finalizado',
+                'draft': 'Rascunho'
+            };
+            return labels[status] || status;
+        }
+
+        // Render Tournaments
+        function renderTournaments() {
+            const container = document.getElementById('tournaments-list');
+            container.innerHTML = mockData.tournaments.map(t => `
+                <div class="bg-white rounded-lg shadow hover:shadow-lg transition cursor-pointer tournament-card" onclick="showTournamentDetail('${t.id}')">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-2 py-1 text-xs rounded ${getStatusClass(t.status)}">${getStatusLabel(t.status)}</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">${t.name}</h3>
+                        <p class="text-gray-600 text-sm mb-4">📍 ${t.location}</p>
+                        <p class="text-gray-500 text-sm">📅 ${new Date(t.startDate).toLocaleDateString('pt-BR')}</p>
+                        ${t.prizeText ? `<p class="text-green-700 font-medium mt-2">🏆 ${t.prizeText}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterTournaments(term) {
+            const cards = document.querySelectorAll('.tournament-card');
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(term.toLowerCase()) ? '' : 'none';
+            });
+        }
+
+        // Show Tournament Detail
+        function showTournamentDetail(id) {
+            showPage('tournament-detail');
+            
+            const tournament = mockData.tournaments.find(t => t.id === id);
+            const players = mockData.players.filter(p => p.tournamentId === id);
+            const matches = mockData.matches.filter(m => m.tournamentId === id);
+            
+            const container = document.getElementById('tournament-detail-content');
+            container.innerHTML = `
+                <div class="mb-4">
+                    <span class="px-3 py-1 rounded ${getStatusClass(tournament.status)}">${getStatusLabel(tournament.status)}</span>
+                </div>
+                <h1 class="text-3xl font-bold mb-2">${tournament.name}</h1>
+                <p class="text-gray-600 mb-6">📍 ${tournament.location}${tournament.address ? ' - ' + tournament.address : ''}</p>
+                
+                <div class="grid md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white p-4 rounded-lg shadow">
+                        <p class="text-sm text-gray-500">Data</p>
+                        <p class="font-semibold">${new Date(tournament.startDate).toLocaleDateString('pt-BR')}</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow">
+                        <p class="text-sm text-gray-500">Jogadores</p>
+                        <p class="font-semibold">${players.length}${tournament.maxPlayers ? ' / ' + tournament.maxPlayers : ''}</p>
+                    </div>
+                    ${tournament.entryFee ? `
+                    <div class="bg-white p-4 rounded-lg shadow">
+                        <p class="text-sm text-gray-500">Inscrição</p>
+                        <p class="font-semibold">R$ ${(tournament.entryFee / 100).toFixed(2)}</p>
+                    </div>
+                    ` : ''}
+                    ${tournament.prizeText ? `
+                    <div class="bg-white p-4 rounded-lg shadow">
+                        <p class="text-sm text-gray-500">Premiação</p>
+                        <p class="font-semibold text-green-700">${tournament.prizeText}</p>
+                    </div>
+                    ` : ''}
+                </div>
+
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <div class="p-6 border-b">
+                        <h2 class="text-xl font-semibold">Jogadores Inscritos</h2>
+                    </div>
+                    <div class="p-6">
+                        ${players.length === 0 ? '<p class="text-gray-500">Nenhum jogador inscrito ainda</p>' : `
+                            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                ${players.map(p => `
+                                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                        <div class="w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center font-bold mr-3">
+                                            ${p.name.charAt(0)}
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">${p.name}</p>
+                                            ${p.city ? `<p class="text-sm text-gray-500">${p.city}${p.state ? ', ' + p.state : ''}</p>` : ''}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>
+                </div>
+
+                ${matches.length > 0 ? `
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-6 border-b">
+                        <h2 class="text-xl font-semibold">Chaveamento</h2>
+                    </div>
+                    <div class="p-6">
+                        ${[...new Set(matches.map(m => m.round))].map(round => {
+                            const roundMatches = matches.filter(m => m.round === round);
+                            return `
+                                <div class="mb-6">
+                                    <h3 class="font-semibold mb-3">${roundMatches[0].roundName || 'Rodada ' + round}</h3>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        ${roundMatches.map(m => {
+                                            const playerA = mockData.players.find(p => p.id === m.playerAId);
+                                            const playerB = mockData.players.find(p => p.id === m.playerBId);
+                                            return `
+                                                <div class="p-4 border rounded-lg">
+                                                    <div class="flex justify-between items-center">
+                                                        <span class="${m.winnerId === m.playerAId ? 'font-bold text-green-700' : ''}">${playerA?.name || 'Aguardando...'}</span>
+                                                        <span class="font-bold text-lg">${m.scoreA} - ${m.scoreB}</span>
+                                                        <span class="${m.winnerId === m.playerBId ? 'font-bold text-green-700' : ''}">${playerB?.name || 'Aguardando...'}</span>
+                                                    </div>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+        }
+
+        // Render Ranking
+        function renderRanking() {
+            const leaderboard = mockData.bets.map(b => ({
+                ...b,
+                user: mockData.users.find(u => u.id === b.userId)
+            })).sort((a, b) => b.totalPoints - a.totalPoints);
+            
+            // Podium
+            const podium = document.getElementById('ranking-podium');
+            if (leaderboard.length >= 3) {
+                podium.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center mb-2">
+                            <span class="text-3xl">🥈</span>
+                        </div>
+                        <p class="font-semibold">${leaderboard[1].user?.name || 'Anônimo'}</p>
+                        <span class="px-2 py-1 bg-gray-200 rounded text-sm">${leaderboard[1].totalPoints} pts</span>
+                        <div class="w-24 h-24 bg-gray-200 rounded-t-lg mt-2 flex items-center justify-center">
+                            <span class="text-2xl font-bold text-gray-500">2º</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-24 h-24 rounded-full bg-yellow-100 flex items-center justify-center mb-2 border-4 border-yellow-400">
+                            <span class="text-4xl">🏆</span>
+                        </div>
+                        <p class="font-semibold text-lg">${leaderboard[0].user?.name || 'Anônimo'}</p>
+                        <span class="px-2 py-1 bg-yellow-400 rounded text-sm">${leaderboard[0].totalPoints} pts</span>
+                        <div class="w-28 h-32 bg-yellow-100 rounded-t-lg mt-2 flex items-center justify-center border-t-4 border-x-4 border-yellow-400">
+                            <span class="text-3xl font-bold text-yellow-600">1º</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-full bg-amber-100 flex items-center justify-center mb-2">
+                            <span class="text-3xl">🥉</span>
+                        </div>
+                        <p class="font-semibold">${leaderboard[2].user?.name || 'Anônimo'}</p>
+                        <span class="px-2 py-1 bg-amber-200 rounded text-sm">${leaderboard[2].totalPoints} pts</span>
+                        <div class="w-24 h-16 bg-amber-100 rounded-t-lg mt-2 flex items-center justify-center">
+                            <span class="text-2xl font-bold text-amber-600">3º</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Full list
+            const list = document.getElementById('ranking-list');
+            list.innerHTML = leaderboard.map((entry, index) => `
+                <div class="flex items-center p-4 ${index < 3 ? 'bg-green-50' : 'hover:bg-gray-50'}">
+                    <div class="w-12 flex justify-center">
+                        ${index < 3 ? ['🥇', '🥈', '🥉'][index] : `<span class="text-gray-400 font-bold">#${index + 1}</span>`}
+                    </div>
+                    <div class="flex-1 ml-4">
+                        <p class="font-semibold">${entry.user?.name || 'Anônimo'}</p>
+                        <p class="text-sm text-gray-500">${entry.correctBets} palpites corretos</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xl font-bold text-green-700">${entry.totalPoints}</p>
+                        <p class="text-xs text-gray-500">pontos</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Master Data
+        function renderMasterData() {
+            const credits = mockData.credits;
+            const links = mockData.links;
+            
+            document.getElementById('master-credits-available').textContent = credits.filter(c => c.status === 'available').length;
+            document.getElementById('master-credits-used').textContent = credits.filter(c => c.status === 'used').length;
+            
+            // Credits list
+            document.getElementById('credits-list').innerHTML = credits.map(c => `
+                <div class="flex items-center justify-between p-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="font-mono text-sm">${c.id.slice(0, 8)}...</span>
+                            <span class="px-2 py-1 text-xs rounded ${c.status === 'available' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">
+                                ${c.status === 'available' ? 'Disponível' : 'Usado'}
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-500">
+                            Criado em ${new Date(c.createdAt || Date.now()).toLocaleDateString('pt-BR')}
+                        </p>
+                    </div>
+                    ${c.status === 'available' && !links.find(l => l.creditId === c.id) ? `
+                        <button onclick="generateLink('${c.id}')" class="bg-green-700 text-white px-3 py-1 rounded text-sm hover:bg-green-800">
+                            Gerar Link
+                        </button>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            // Links list
+            document.getElementById('links-list').innerHTML = links.map(l => `
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-sm">${l.token.slice(0, 16)}...</span>
+                        <span class="px-2 py-1 text-xs rounded ${l.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">
+                            ${l.status === 'active' ? 'Ativo' : 'Usado'}
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-500 truncate">${l.url}</p>
+                </div>
+            `).join('');
+        }
+
+        // Render Organizer Data
+        function renderOrganizerData() {
+            document.getElementById('organizer-tournaments').innerHTML = mockData.tournaments.map(t => `
+                <div class="flex items-center justify-between p-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="font-semibold">${t.name}</h3>
+                            <span class="px-2 py-1 text-xs rounded ${getStatusClass(t.status)}">${getStatusLabel(t.status)}</span>
+                        </div>
+                        <p class="text-sm text-gray-500">
+                            ${t.location} • ${new Date(t.startDate).toLocaleDateString('pt-BR')}
+                        </p>
+                    </div>
+                    <button class="border px-3 py-1 rounded text-sm hover:bg-gray-50">
+                        Gerenciar
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Create Credit
+        function createCredit() {
+            const newCredit = { 
+                id: 'c' + Date.now(), 
+                status: 'available', 
+                createdById: '1',
+                createdAt: new Date().toISOString()
+            };
+            mockData.credits.push(newCredit);
+            alert('Crédito criado com sucesso!');
+            renderMasterData();
+        }
+
+        // Generate Link
+        function generateLink(creditId) {
+            const newLink = { 
+                id: 'l' + Date.now(), 
+                token: 'token' + Math.random().toString(36).substr(2, 9), 
+                creditId: creditId,
+                status: 'active',
+                url: `https://demo.primesinuca.com/redeem/${Math.random().toString(36).substr(2, 9)}`
+            };
+            mockData.links.push(newLink);
+            alert('Link gerado com sucesso!');
+            renderMasterData();
+        }
+
+        // Initialize
+        showPage('home');
+    </script>
+</body>
+</html>
